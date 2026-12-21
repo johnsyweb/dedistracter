@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Install mise tools and a frozen dependency tree"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+mise install
+"$(dirname "$0")/ci-install"

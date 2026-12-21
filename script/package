@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Build the Debian package with Docker, discarding the output"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+output="$(mktemp -d)"
+trap 'rm -rf "$output"' EXIT
+
+DOCKER_BUILDKIT=1 docker build --target output --output "type=local,dest=$output" .
+ls "$output"/*.deb > /dev/null
