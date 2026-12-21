@@ -174,3 +174,5 @@ MIT License - See LICENSE file for details
 ## Contributing
 
 Contributions are welcome! Please submit issues and pull requests on [GitHub](https://github.com/johnsyweb/dedistracter).
+
+Run `mise run cibuild` before submitting; see [DEVELOP.md](DEVELOP.md) for the checks, and how dependencies are updated.

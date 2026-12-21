@@ -12,6 +12,9 @@ dedistracter/
 ├── README.md                       # User documentation
 ├── INSTALL.md                      # Build and installation guide
 ├── LICENSE                         # MIT License
+├── mise.toml                       # Pinned tools (node, aube, shellcheck)
+├── script/                         # bootstrap, lint, package, cibuild and friends
+├── docs/adr/                       # Architecture decision records
 ├── debian/                         # Debian packaging
 │   ├── control                    # Package metadata
 │   ├── rules                      # Build rules
@@ -125,7 +128,6 @@ sudo bash -lc '/opt/dedistracter/block-distractions.sh'
 
 4. **Testing framework**
    - Automated test suite
-   - CI/CD pipeline
 
 5. **Documentation**
    - Video tutorials
@@ -145,17 +147,20 @@ sudo bash -lc '/opt/dedistracter/block-distractions.sh'
 
 ### Testing Changes
 
-Before submitting changes:
+Before submitting changes, run the same checks as CI. This needs [mise](https://mise.jdx.dev/) and Docker:
 
 ```bash
-# Lint shell scripts
-shellcheck block-distractions.sh
-shellcheck unblock-distractions.sh
-shellcheck dedistracter-cron-generator
-
-# Test on Raspberry Pi if possible
-# Build package and test installation
+mise run bootstrap   # install tools and a frozen dependency tree
+mise run cibuild     # audit, bash -n and shellcheck, then build the .deb in Docker
 ```
+
+Then test on a Raspberry Pi if possible, and build the package and test installation.
+
+### Dependencies
+
+Node is used only for [semantic-release](https://semantic-release.gitbook.io/), installed by [aube](https://aube.jdx.dev/) from `aube-lock.yaml` (paranoid mode, seven-day cooling; see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)). [Renovate](https://docs.renovatebot.com/) keeps npm packages, GitHub Actions and the Docker base image current using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires `renovate-verify` and `ci`. The `aube-lock` workflow regenerates `aube-lock.yaml` and runs `./script/cibuild` on Renovate branches; for other pull requests the `renovate-verify` job in `ci.yml` passes once `ci` succeeds (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
+
+Release commits are pushed to `main` over SSH with the write deploy key titled `semantic-release` (Actions secret `RELEASE_DEPLOY_KEY`), because `GITHUB_TOKEN` cannot bypass the ruleset. Keep only that write key.
 
 ## Version History
 
