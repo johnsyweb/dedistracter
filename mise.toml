@@ -1,0 +1,7 @@
+[tools]
+node = "24.24.0"
+aube = "2.11.3"
+shellcheck = "0.12.0"
+
+[task_config]
+includes = ["./script"]

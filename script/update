@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Refresh tools and dependencies after git pull"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+mise install
+aube install

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Syntax-check and shellcheck every shell script"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+shell_scripts() {
+  git grep -lz -E '^#!(/usr)?/bin/(env )?(ba)?sh' -- . ':!node_modules'
+}
+
+shell_scripts | xargs -0 -n1 bash -n
+shell_scripts | xargs -0 shellcheck --external-sources --severity=warning

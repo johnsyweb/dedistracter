@@ -90,7 +90,8 @@ test_domain() {
     local expected_status=$2  # "blocked" or "unblocked"
     
     # Query the domain through Pi Hole
-    local result=$(dig +short @"$PIHOLE_DNS_IP" "$domain" A 2>/dev/null || echo "")
+    local result
+    result=$(dig +short @"$PIHOLE_DNS_IP" "$domain" A 2>/dev/null || echo "")
     
     if [[ -z "$result" ]]; then
         # No result = blocked
