@@ -176,3 +176,7 @@ MIT License - See LICENSE file for details
 Contributions are welcome! Please submit issues and pull requests on [GitHub](https://github.com/johnsyweb/dedistracter).
 
 Run `mise run cibuild` before submitting; see [DEVELOP.md](DEVELOP.md) for the checks, and how dependencies are updated.
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
