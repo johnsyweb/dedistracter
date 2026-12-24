@@ -1,6 +1,6 @@
 [tools]
 node = "26.15.0"
-aube = "2.12.0"
+aube = "2.12.1"
 shellcheck = "0.12.0"
 
 [task_config]
