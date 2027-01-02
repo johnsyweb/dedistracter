@@ -1,0 +1,8 @@
+description: Automated distraction blocking for Pi-hole v6+ with scheduled DNS rules, semantic-release, and Debian packaging.
+homepage: "https://github.com/johnsyweb/dedistracter"
+topics:
+  - pi-hole
+  - raspberry-pi
+  - dns
+  - debian
+  - shell
